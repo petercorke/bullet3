@@ -118,17 +118,8 @@ void *_Cdecl farmalloc(unsigned long nbytes);
 #endif
 #endif
 
-#if defined(MACOS) || defined(TARGET_OS_MAC)
-#define OS_CODE 0x07
-#ifndef Z_SOLO
 #if defined(__MWERKS__) && __dest_os != __be_os && __dest_os != __win32_os
-#include <unix.h> /* for fdopen */
-#else
-#ifndef fdopen
-#define fdopen(fd, mode) NULL /* No fdopen() */
-#endif
-#endif
-#endif
+#include <unix.h> /* for fdopen on classic Mac OS with CodeWarrior */
 #endif
 
 #ifdef TOPS20
